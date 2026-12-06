@@ -1,145 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DentiBell — 치과 진료 호출·대기 관리 시스템</title>
-<link rel="stylesheet" href="styles.css">
+<style>
+:root{--ink:#25312e;--muted:#777d76;--line:#e3e0d6;--paper:#f4f3ef;--white:#fdfcf9;--green:#4a9b6e;--yellow:#eab308;--red:#e85a4f;--dark:#202723;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;font-size:14px}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,select:focus-visible{outline:3px solid #92b99e;outline-offset:3px}.app{max-width:1240px;margin:auto;padding:28px 36px 36px}.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}.brand-mark{font-size:29px;letter-spacing:-1.6px;font-weight:700}.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:4px}.brand-right{display:flex;align-items:center;gap:15px}.brand-meta{font:11px var(--mono);color:var(--muted);text-align:right}.reset-btn{border:1px solid #c8c9bf;background:transparent;border-radius:7px;padding:8px 13px;color:var(--ink)}.seg{display:flex;gap:5px;background:#e7e6e0;border-radius:12px;padding:5px;margin:24px 0}.seg-btn{flex:1;background:transparent;border:0;padding:14px 8px;border-radius:9px;color:#777b74;font-size:13px;font-weight:600}.seg-btn.active{background:var(--white);color:var(--ink);box-shadow:0 2px 7px #0001}.idx{font:11px var(--mono);color:#9e9e92;margin-right:8px}.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.75fr);gap:24px}.surface{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:25px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}.section-head small{display:block;color:#93988f;text-transform:uppercase;font:10px var(--mono);letter-spacing:.1em;margin-bottom:7px}.section-head h2{font-size:20px;margin:0;font-weight:650}.micro{font:10px var(--mono);color:#777d76;line-height:1.7}.bell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 12px;padding:5px 0 12px}.bell-unit{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.bell{width:clamp(80px,10vw,122px);aspect-ratio:1;border-radius:50%;border:0;position:relative;background:radial-gradient(circle at 35% 25%,#fffefb,#e7e3d9 70%,#d3d0c6);box-shadow:0 12px 16px -8px #2224,inset 0 1px 2px #fff;display:grid;place-items:center;transition:transform .12s}.bell:active:not(:disabled){transform:scale(.94)}.bell:disabled{opacity:.75}.bell:disabled.empty{opacity:.42}.bell:disabled.live{opacity:1}.bell-face{position:absolute;inset:10px;background:radial-gradient(circle at 35% 25%,#fff,#efede7);border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -3px 8px #2221}.bell-ring{position:absolute;inset:5px;border:4px solid #a1a1aa;border-radius:50%;transition:border-color .2s,box-shadow .2s}.bell.waiting .bell-ring{border-color:var(--yellow);box-shadow:0 0 14px #eab30855}.bell.live .bell-ring{border-color:#22c55e;box-shadow:0 0 14px #22c55e55}.bell-mark{font-size:9px;letter-spacing:.04em;color:#78817a}.bell-dot{width:7px;height:7px;border-radius:50%;background:#a1a1aa;position:absolute;top:36%}.bell.waiting .bell-dot{background:var(--yellow)}.bell.live .bell-dot{background:#22c55e}.bell-label{font:12px var(--mono);letter-spacing:.03em}.bell-caption{font-size:11px;line-height:1.45;color:var(--muted);min-height:30px}.waiting-text{color:#997300}.live-text{color:#227a48}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:11px;color:#737970;border-top:1px solid var(--line);padding-top:16px;margin-top:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#a1a1aa;margin-right:5px}.dot.yellow{background:var(--yellow)}.dot.green{background:#22c55e}.side-box{padding:18px 20px;margin-bottom:16px}.side-title{font-size:12px;font-weight:650;letter-spacing:.05em;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center}.mini-q-row{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.mini-q-row:last-child{border-bottom:0}.mini-q-row .name{font-size:11px;color:var(--muted);margin-top:4px}.mini-q-row .time{font:14px var(--mono)}.mini-q-row.live{color:#27804e}.empty-state{text-align:center;padding:26px 6px;color:var(--muted);font-size:12px}.sync-foot{font-size:10px;color:#838b82;margin-top:16px}.helper{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}.board{background:#202723;color:#eeeae1;border-radius:18px;padding:28px 32px;box-shadow:0 14px 28px -20px #0008}.board-head{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;padding-bottom:22px;border-bottom:1px solid #ffffff20}.board-title{font-size:24px;font-weight:550;letter-spacing:-.04em}.board-sub{font-size:11px;letter-spacing:.1em;color:#a4ada5;margin-top:7px}.clock{font:32px var(--mono);letter-spacing:-.05em}.date{font:10px var(--mono);color:#a7ada4;text-align:center;margin-top:5px}.stats{display:flex;justify-content:flex-end;gap:20px}.stat-n{font:28px var(--mono);color:#dac4a6}.stat-n.live{color:#75c48c}.stat-label{font-size:10px;color:#9da69d;margin-top:5px}.board-table{width:100%;border-collapse:collapse;table-layout:fixed}.board-table th{text-transform:uppercase;font:10px var(--mono);color:#a1a9a1;letter-spacing:.04em;text-align:left;padding:15px 7px}.board-table td{padding:17px 7px;border-top:1px solid #ffffff12;overflow-wrap:anywhere}.board-table th:nth-child(1){width:15%}.board-table th:nth-child(2){width:16%}.board-table th:nth-child(3){width:21%}.board-table th:nth-child(4){width:33%}.board-table th:last-child,.board-table td:last-child{text-align:right;width:15%}.board-table .live-row{background:#4a9b6e12}.board-table .chair{font:25px var(--mono)}.board-table .patient{font-size:16px;font-weight:500}.board-table .cc{font-size:13px;color:#c9cdc4}.badge{display:inline-block;border-radius:5px;font:11px var(--mono);padding:5px 7px;background:#ffffff12;color:#d0d1c5;white-space:nowrap}.badge.live{color:#89d19d;background:#4a9b6e25}.board-table .time{font:21px var(--mono);color:#e7e3d9}.board-table .live-row .time,.mini-q-row.live .time{color:#75c48c}.time.mid{color:#d6aa53!important}.time.late{color:#e85a4f!important}.board-empty{color:#99a39a;text-align:center;padding:55px 10px!important}.visit-summary{margin-top:20px}.visit-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px}.visit-head h3{font-size:16px;margin:0 0 5px}.visit-head small{font-size:11px;color:var(--muted)}.visit-item{border-bottom:1px solid var(--line);padding:0}.visit-item summary{padding:13px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;cursor:pointer;list-style:none}.visit-item summary::marker{content:''}.visit-item summary .visit-name:before{content:'›';display:inline-block;color:#888;margin-right:8px}.visit-item[open] summary .visit-name:before{transform:rotate(90deg)}.visit-item .total{font:600 15px var(--mono);color:#267747;text-align:right}.estimate{font-size:10px;color:#9a6500;font-weight:500}.rounds{padding:0 0 10px 15px}.round{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;font-size:11px;padding:10px 0;border-top:1px dashed #e4e0d7}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:10px var(--mono);color:#81877f;margin-top:18px}.watch-stage{display:grid;grid-template-columns:1fr minmax(260px,350px) 1fr;gap:30px;align-items:center;min-height:490px}.hint-head{font:10px var(--mono);color:var(--muted);letter-spacing:.12em;margin-bottom:14px}.hint-block{border:1px solid var(--line);border-radius:12px;padding:17px;background:var(--white);margin-bottom:12px}.hint-block h3{font-size:14px;margin:10px 0 7px}.hint-block p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}.hint-badge{font:10px var(--mono);color:#60856b;letter-spacing:.05em}.dir-row{font-size:12px;line-height:1.9;color:var(--muted)}.dir-row strong{display:inline-block;width:22px;color:#444}.watch-wrap{display:flex;flex-direction:column;align-items:center;position:relative;padding:48px 14px}.strap{width:142px;height:62px;background:linear-gradient(90deg,#a4a59f,#d4d4cd 50%,#9d9f98);border-radius:21px 21px 0 0;position:absolute;top:0;z-index:-1}.strap.bottom{top:auto;bottom:0;border-radius:0 0 21px 21px}.watch{width:100%;max-width:290px;aspect-ratio:0.86;background:linear-gradient(120deg,#73756f,#252a26 25%,#171a17 80%,#6a6c65);border-radius:55px;box-shadow:0 20px 40px -22px #171a17aa;position:relative;padding:10px;border:2px solid #464c45}.watch-screen{background:#070a08;border-radius:43px;color:#fff;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:27px 27px 37px}.crown{position:absolute;right:-12px;top:59px;background:repeating-linear-gradient(0deg,#7a7d76 0px,#7a7d76 2px,#b6b7af 3px,#b6b7af 4px);border:1px solid #555c55;width:15px;height:47px;border-radius:5px;cursor:ns-resize}.side-btn{position:absolute;right:-9px;top:125px;width:10px;height:48px;border-radius:5px;background:#70746b;border:1px solid #4a5048}.watch-status{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:#a1a1a1;gap:6px}.watch-status .time{color:white}.watch-title{font:11px var(--mono);color:#a0aaa2;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff18;padding:12px 0 8px}.queue-list{min-height:0;overflow:auto;flex:1;padding-top:5px}.queue-item{width:100%;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:5px;text-align:left;border:1px solid transparent;background:#ffffff08;color:#eee;border-radius:8px;padding:8px 5px;margin-bottom:4px}.queue-item.selected{border-color:#d1ad72;background:#d1ad7220}.queue-item .n{font:10px var(--mono);color:#aaa}.queue-item .label{font-size:11px;font-weight:600}.queue-item .patient{font-size:10px;color:#bbb;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86px;margin-top:2px}.queue-item .time{font:12px var(--mono)}.ws-action{border:0;border-radius:8px;padding:10px 3px;font:600 12px var(--mono);color:white;margin-top:8px;flex-shrink:0}.ws-action.start{background:#16803d}.ws-action.end{background:#b91c1c}.ws-action.next{background:#414942}.nav{position:absolute;z-index:3;border:1px solid #ffffff21;background:#ffffff0e;color:#ddd;border-radius:999px;font:9px var(--mono);padding:4px 6px}.nav.up{top:4px;left:50%;transform:translateX(-50%)}.nav.down{bottom:5px;left:50%;transform:translateX(-50%)}.nav.left{left:4px;top:43%;writing-mode:vertical-rl;transform:rotate(180deg);padding:7px 4px}.nav.right{right:4px;top:43%;writing-mode:vertical-rl;padding:7px 4px}.watch-center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center}.watch-center .state{color:#7ad391;font:11px var(--mono)}.watch-center .chair{font:600 15px var(--mono);color:#dce4db}.watch-center .patient{font-size:19px;line-height:1.3}.watch-center .big-time{font:600 38px var(--mono);color:#7ad391;letter-spacing:-.05em}.watch-center .caption{font:10px var(--mono);color:#9ea69d}.watch-center .cc{font-size:17px;line-height:1.4}.watch-center .done-icon{font:28px var(--mono);color:#7ad391}.watch-bottom{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;background:var(--white);padding:18px;margin-top:12px;gap:15px}.watch-bottom .k{font:10px var(--mono);color:#8a9087;margin-bottom:7px}.watch-bottom .v{font-size:12px;line-height:1.4}.toast{position:fixed;bottom:24px;right:24px;background:#25312a;color:#fff;padding:14px 18px;border-radius:10px;box-shadow:0 8px 25px #0002;font-size:12px;z-index:20;max-width:90vw}.toast[hidden]{display:none}.mono{font-family:var(--mono)}
+@media(max-width:840px){.app{padding:18px}.stage{grid-template-columns:1fr}.bell{width:clamp(78px,14vw,122px)}.watch-stage{grid-template-columns:1fr minmax(235px,290px);gap:16px}.watch-hint.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.watch-hint.right .hint-head{grid-column:1/-1;margin:0}.board-head{grid-template-columns:1fr auto;gap:14px}.stats{grid-column:1/-1;justify-content:flex-start}.board{padding:20px}.board-title{font-size:19px}.clock{font-size:24px}.board-table .time,.board-table .chair{font-size:18px}}@media(max-width:540px){.app{padding:14px}.brand-bar{gap:10px;align-items:flex-start}.brand-mark{font-size:25px}.brand-right{flex-direction:column;align-items:end;gap:6px}.brand-meta{font-size:9px}.seg-btn{font-size:11px;padding:11px 2px}.idx{display:none}.surface{padding:17px}.section-head{display:block}.section-head .micro{margin-top:8px}.bell-grid{gap:16px 8px}.bell{width:76px}.bell-mark{font-size:8px}.bell-face{inset:8px}.bell-ring{border-width:3px}.bell-caption{font-size:10px}.board{padding:14px 10px}.board-head{padding-bottom:12px}.board-title{font-size:17px}.clock{font-size:20px}.board-table th:nth-child(4),.board-table td:nth-child(4){display:none}.board-table th:nth-child(1){width:25%}.board-table th:nth-child(2){width:20%}.board-table th:nth-child(3){width:33%}.board-table th:last-child{width:22%}.board-table .chair,.board-table .time{font-size:16px}.board-table .patient{font-size:12px}.badge{font-size:9px;padding:4px}.watch-stage{display:flex;flex-direction:column;gap:8px}.watch-wrap{order:-1;width:100%;max-width:320px}.watch-hint{width:100%}.watch-hint.left{display:grid;grid-template-columns:1fr 1fr;gap:9px}.watch-hint.left .hint-head{grid-column:1/-1;margin:0}.hint-block{padding:12px}.watch-bottom{padding:12px;gap:9px}.round{grid-template-columns:1fr 1fr;gap:5px}.visit-item summary{font-size:11px;gap:7px}.visit-item .total{font-size:12px}.legend{gap:9px;font-size:10px}}
+
+/* Watch tab — enlarged central watch, instructions on both sides. */
+#mount:has(.watch-stage){grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr);gap:clamp(18px,2.3vw,32px);align-items:center;min-height:0;display:grid;grid-template-rows:minmax(620px,auto) auto;row-gap:12px}
+#mount:has(.watch-stage) .watch-hint{min-width:0;width:100%;align-self:center}
+#mount:has(.watch-stage) .hint-block{padding:20px;margin-bottom:14px}
+#mount:has(.watch-stage) .hint-block:last-child{margin-bottom:0}
+#mount:has(.watch-stage) .hint-block h3{font-size:16px}
+#mount:has(.watch-stage) .hint-block p,#mount:has(.watch-stage) .dir-row{font-size:13px;line-height:1.75}
+#mount:has(.watch-stage) .hint-head{font-size:11px;letter-spacing:.08em}
+#mount:has(.watch-stage) .watch-wrap{width:100%;max-width:none;padding:54px 18px;isolation:isolate}
+#mount:has(.watch-stage) .watch{width:100%;max-width:420px;aspect-ratio:.86;border-radius:72px;padding:12px}
+#mount:has(.watch-stage) .strap{width:52%;max-width:218px;height:72px;z-index:-1;border-radius:26px 26px 0 0}
+#mount:has(.watch-stage) .strap.bottom{border-radius:0 0 26px 26px}
+#mount:has(.watch-stage) .watch-screen{border-radius:58px;padding:38px 39px 46px}
+#mount:has(.watch-stage) .crown{right:-15px;top:82px;width:19px;height:62px;border-radius:7px}
+#mount:has(.watch-stage) .side-btn{right:-11px;top:170px;width:13px;height:63px;border-radius:7px}
+#mount:has(.watch-stage) .watch-status{font-size:13px}
+#mount:has(.watch-stage) .watch-title{font-size:14px;padding:16px 0 10px}
+#mount:has(.watch-stage) .queue-list{padding-top:8px}
+#mount:has(.watch-stage) .queue-item{grid-template-columns:25px minmax(0,1fr) auto;gap:9px;padding:12px 9px;margin-bottom:6px;border-radius:10px}
+#mount:has(.watch-stage) .queue-item .n{font-size:12px}
+#mount:has(.watch-stage) .queue-item .label{font-size:15px}
+#mount:has(.watch-stage) .queue-item .patient{font-size:12px;max-width:none}
+#mount:has(.watch-stage) .queue-item .time{font-size:16px}
+#mount:has(.watch-stage) .ws-action{font-size:16px;padding:14px 6px;margin-top:12px;border-radius:11px}
+#mount:has(.watch-stage) .nav{font-size:11px;padding:6px 10px}
+#mount:has(.watch-stage) .nav.up{top:6px}
+#mount:has(.watch-stage) .nav.down{bottom:7px}
+#mount:has(.watch-stage) .nav.left,#mount:has(.watch-stage) .nav.right{padding:10px 6px}
+#mount:has(.watch-stage) .nav.left{left:6px}
+#mount:has(.watch-stage) .nav.right{right:6px}
+#mount:has(.watch-stage) .watch-center{gap:13px}
+#mount:has(.watch-stage) .watch-center .state,#mount:has(.watch-stage) .watch-center .caption{font-size:14px}
+#mount:has(.watch-stage) .watch-center .chair{font-size:20px}
+#mount:has(.watch-stage) .watch-center .patient{font-size:25px}
+#mount:has(.watch-stage) .watch-center .big-time{font-size:58px}
+#mount:has(.watch-stage) .watch-center .cc{font-size:23px}
+#mount:has(.watch-stage) .watch-center .done-icon{font-size:36px}
+@media(min-width:761px) and (max-width:1050px){
+ #mount:has(.watch-stage){grid-template-columns:minmax(0,1fr) minmax(0,40%) minmax(0,1fr);gap:16px;min-height:0;grid-template-rows:minmax(540px,auto) auto}
+ #mount:has(.watch-stage) .watch-hint.right{grid-column:auto;display:block}
+ #mount:has(.watch-stage) .watch-wrap{padding:45px 13px}
+ #mount:has(.watch-stage) .watch{border-radius:55px;padding:9px}
+ #mount:has(.watch-stage) .watch-screen{border-radius:43px;padding:30px 28px 40px}
+ #mount:has(.watch-stage) .strap{height:60px}
+ #mount:has(.watch-stage) .hint-block{padding:13px}
+ #mount:has(.watch-stage) .hint-block h3{font-size:14px}
+ #mount:has(.watch-stage) .hint-block p,#mount:has(.watch-stage) .dir-row{font-size:12px}
+ #mount:has(.watch-stage) .watch-status,#mount:has(.watch-stage) .watch-title{font-size:11px}
+ #mount:has(.watch-stage) .queue-item{padding:8px 5px;gap:5px;grid-template-columns:19px minmax(0,1fr) auto}
+ #mount:has(.watch-stage) .queue-item .label{font-size:12px}
+ #mount:has(.watch-stage) .queue-item .patient,#mount:has(.watch-stage) .queue-item .n{font-size:10px}
+ #mount:has(.watch-stage) .queue-item .time{font-size:12px}
+ #mount:has(.watch-stage) .ws-action{font-size:13px;padding:10px 4px}
+ #mount:has(.watch-stage) .nav{font-size:9px;padding:4px 6px}
+ #mount:has(.watch-stage) .nav.left,#mount:has(.watch-stage) .nav.right{padding:7px 3px;}
+ #mount:has(.watch-stage) .watch-center .big-time{font-size:43px}
+ #mount:has(.watch-stage) .watch-center .patient{font-size:20px}
+ #mount:has(.watch-stage) .watch-center .chair{font-size:16px}
+ #mount:has(.watch-stage) .watch-center .caption,#mount:has(.watch-stage) .watch-center .state{font-size:11px}
+ #mount:has(.watch-stage) .watch-center .cc{font-size:18px}
+ #mount:has(.watch-stage) .watch-center{gap:8px}
+ #mount:has(.watch-stage) .crown{right:-12px;width:15px;top:58px;height:46px}
+ #mount:has(.watch-stage) .side-btn{right:-9px;width:10px;top:121px;height:45px}
+}
+@media(max-width:760px){
+ #mount:has(.watch-stage){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:0;grid-template-rows:auto auto auto}
+ #mount:has(.watch-stage) .watch-wrap{grid-column:1/-1;grid-row:1;max-width:460px;justify-self:center;padding:49px 18px}
+ #mount:has(.watch-stage) .watch-hint.left,#mount:has(.watch-stage) .watch-hint.right{grid-column:auto;display:block;align-self:start}
+ #mount:has(.watch-stage) .hint-block{padding:14px}
+ #mount:has(.watch-stage) .hint-block h3{font-size:14px}
+ #mount:has(.watch-stage) .hint-block p,#mount:has(.watch-stage) .dir-row{font-size:12px}
+}
+@media(max-width:440px){
+ #mount:has(.watch-stage){gap:10px}
+ #mount:has(.watch-stage) .watch-wrap{padding:42px 14px}
+ #mount:has(.watch-stage) .watch{border-radius:55px;padding:9px}
+ #mount:has(.watch-stage) .watch-screen{border-radius:43px;padding:30px 28px 40px}
+ #mount:has(.watch-stage) .strap{height:55px}
+ #mount:has(.watch-stage) .watch-status,#mount:has(.watch-stage) .watch-title{font-size:11px}
+ #mount:has(.watch-stage) .queue-item{padding:9px 5px;gap:5px;grid-template-columns:19px minmax(0,1fr) auto}
+ #mount:has(.watch-stage) .queue-item .label{font-size:12px}
+ #mount:has(.watch-stage) .queue-item .patient,#mount:has(.watch-stage) .queue-item .n{font-size:10px}
+ #mount:has(.watch-stage) .queue-item .time{font-size:12px}
+ #mount:has(.watch-stage) .ws-action{font-size:13px;padding:11px 4px}
+ #mount:has(.watch-stage) .nav{font-size:9px;padding:4px 6px}
+ #mount:has(.watch-stage) .nav.left,#mount:has(.watch-stage) .nav.right{padding:7px 3px}
+ #mount:has(.watch-stage) .watch-center .big-time{font-size:44px}
+ #mount:has(.watch-stage) .watch-center .patient{font-size:21px}
+ #mount:has(.watch-stage) .watch-center .chair{font-size:16px}
+ #mount:has(.watch-stage) .watch-center .caption,#mount:has(.watch-stage) .watch-center .state{font-size:11px}
+ #mount:has(.watch-stage) .watch-center .cc{font-size:18px}
+ #mount:has(.watch-stage) .watch-center{gap:8px}
+ #mount:has(.watch-stage) .crown{right:-12px;width:15px;top:58px;height:46px}
+ #mount:has(.watch-stage) .side-btn{right:-9px;width:10px;top:121px;height:45px}
+ #mount:has(.watch-stage) .hint-block{padding:10px}
+ #mount:has(.watch-stage) .hint-head{font-size:9px}
+}
+
+
+#mount:has(.watch-stage) .watch-stage{display:contents}
+#mount:has(.watch-stage) .watch-bottom{grid-column:1/-1;margin-top:0}
+@media(min-width:761px){#mount:has(.watch-stage) .watch-hint.left{grid-column:1;grid-row:1}#mount:has(.watch-stage) .watch-wrap{grid-column:2;grid-row:1}#mount:has(.watch-stage) .watch-hint.right{grid-column:3;grid-row:1;display:block}#mount:has(.watch-stage) .watch-bottom{grid-row:2}}
+@media(max-width:760px){#mount:has(.watch-stage) .watch-hint.left{grid-column:1;grid-row:2}#mount:has(.watch-stage) .watch-hint.right{grid-column:2;grid-row:2}#mount:has(.watch-stage) .watch-bottom{grid-row:3}}
+</style>
 </head>
-<body>
-  <div class="app" id="app">
-    <!-- Top brand bar (no giant hero — straight to tabs) -->
-    <header class="brand-bar">
-      <div class="brand">
-        <div class="brand-mark">DentiBell</div>
-        <div class="brand-tag">Dental Chair Call &amp; Queue System</div>
-      </div>
-      <div class="brand-right">
-        <button class="reset-btn" id="resetBtn" title="모든 호출·진행 데이터를 초기화합니다">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-          <span>Reset</span>
-        </button>
-        <div class="brand-meta">Prototype · v0.1 · Concept 2026</div>
-      </div>
-    </header>
-
-    <!-- Segmented tab control -->
-    <div class="seg-wrap">
-      <div class="seg" id="seg">
-        <div class="seg-pill" id="segPill"></div>
-        <button class="seg-btn active" data-tab="callbell">
-          <span class="idx en">01</span>
-          <span>체어 콜벨 · Call Bell</span>
-        </button>
-        <button class="seg-btn" data-tab="panel">
-          <span class="idx en">02</span>
-          <span>의국 모니터 · Ward Panel</span>
-        </button>
-        <button class="seg-btn" data-tab="watch">
-          <span class="idx en">03</span>
-          <span>스마트워치 · Watch App</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Tab content mount point -->
-    <main id="mount"></main>
-  </div>
-
-  <!-- React -->
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
-  <!-- Libraries -->
-  <script src="lib/store.js"></script>
-  <script src="lib/swipe.js"></script>
-
-  <!-- Tabs -->
-  <script type="text/babel" src="tabs/panel.jsx"></script>
-  <script type="text/babel" src="tabs/watch.jsx"></script>
-  <script type="text/babel" src="tabs/callbell.jsx"></script>
-
-  <!-- App -->
-  <script type="text/babel">
-    const { useState, useEffect, useRef } = React;
-
-    function App() {
-      // Persist active tab
-      const [tab, setTab] = useState(() => {
-        try { return localStorage.getItem('dentibell.tab') || 'callbell'; } catch(e) { return 'callbell'; }
-      });
-
-      // Wire reset button
-      useEffect(() => {
-        const btn = document.getElementById('resetBtn');
-        if (!btn) return;
-        function handleReset() {
-          window.DentiBellStore.reset();
-          btn.classList.add('spun');
-          setTimeout(() => btn.classList.remove('spun'), 600);
-        }
-        btn.addEventListener('click', handleReset);
-        return () => btn.removeEventListener('click', handleReset);
-      }, []);
-
-      useEffect(() => {
-        try { localStorage.setItem('dentibell.tab', tab); } catch(e) {}
-      }, [tab]);
-
-      // Move segmented pill
-      useEffect(() => {
-        const seg = document.getElementById('seg');
-        const pill = document.getElementById('segPill');
-        if (!seg || !pill) return;
-        function place() {
-          const btn = seg.querySelector('[data-tab="' + tab + '"]');
-          if (!btn) return;
-          const segRect = seg.getBoundingClientRect();
-          const bRect = btn.getBoundingClientRect();
-          pill.style.left = (bRect.left - segRect.left) + 'px';
-          pill.style.width = bRect.width + 'px';
-        }
-        place();
-        window.addEventListener('resize', place);
-        // Update button active state
-        seg.querySelectorAll('.seg-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.tab === tab);
-        });
-        return () => window.removeEventListener('resize', place);
-      }, [tab]);
-
-      // Bind seg clicks once
-      useEffect(() => {
-        const seg = document.getElementById('seg');
-        if (!seg) return;
-        function onClick(e) {
-          const btn = e.target.closest('.seg-btn');
-          if (!btn) return;
-          setTab(btn.dataset.tab);
-        }
-        seg.addEventListener('click', onClick);
-        return () => seg.removeEventListener('click', onClick);
-      }, []);
-
-      return (
-        <React.Fragment>
-          {tab === 'panel'    && <PanelTab />}
-          {tab === 'watch'    && <WatchTab />}
-          {tab === 'callbell' && <CallbellTab />}
-        </React.Fragment>
-      );
-    }
-
-    // Wait for babel-transpiled tabs to attach to window
-    function boot() {
-      if (!window.PanelTab || !window.WatchTab || !window.CallbellTab) {
-        return setTimeout(boot, 30);
-      }
-      const root = ReactDOM.createRoot(document.getElementById('mount'));
-      root.render(<App />);
-    }
-    boot();
-  </script>
-</body>
-</html>
+<body><div class="app"><header class="brand-bar"><div><div class="brand-mark">DentiBell</div><div class="brand-tag">Dental Chair Call &amp; Queue System</div></div><div class="brand-right"><button class="reset-btn" id="reset" title="모든 호출 및 누적 기록 초기화">↻ Reset</button><div class="brand-meta">Prototype · v0.2<br>가상 환자 데이터 · 실제 덴트웹 미연동</div></div></header><nav class="seg" aria-label="시연 화면"><button class="seg-btn active" data-tab="callbell"><span class="idx">01</span>체어 콜벨 · Call Bell</button><button class="seg-btn" data-tab="panel"><span class="idx">02</span>의국 모니터 · Ward Panel</button><button class="seg-btn" data-tab="watch"><span class="idx">03</span>스마트워치 · Watch App</button></nav><main id="mount"></main><div class="foot"><span>DentiBell · Concept 2026</span><span>동일 페이지 내 상태 공유 · 실제 기기·전자차트 연결 없음</span></div></div><div class="toast" id="toast" role="status" hidden></div>
+<script id="store-code">
+'use strict';
+function createStore(clock=Date.now){
+ const seeds=[['강예린','#37 냉수에 시림'],['박준호','치아 통증'],['김민지','#26 통증'],['정하윤','잇몸 출혈'],['최민서','#36 저작 시 통증'],['한도현','#14 치아 파절'],['이서연','보철물 불편감'],['오세림','#46 통증']];
+ function initial(){return{chairs:Array.from({length:9},(_,i)=>({chair:i+1,visitId:seeds[i]?'visit-'+(i+1):null,patient:seeds[i]?.[0]||null,cc:seeds[i]?.[1]||null})),queue:[],active:null,history:[],nextId:1};}
+ let state=initial();
+ function status(chair){return state.active?.chair===chair?'live':state.queue.some(q=>q.chair===chair)?'waiting':'idle';}
+ function finish(now,autoEnded){const a=state.active;if(!a)return null;const r={...a,endedAt:now,autoEnded,waitMs:Math.max(0,a.startedAt-a.calledAt),chairTimeMs:Math.max(0,now-a.startedAt)};state.history.push(r);state.active=null;return r;}
+ return {get:()=>state,status,
+ bell(chair){const c=state.chairs.find(x=>x.chair===chair);if(!c?.visitId||status(chair)==='live')return{action:'ignored'};const i=state.queue.findIndex(q=>q.chair===chair);if(i>=0)return{action:'withdrawn',item:state.queue.splice(i,1)[0]};const item={...c,id:state.nextId++,calledAt:clock()};state.queue.push(item);return{action:'called',item};},
+ start(id){const i=state.queue.findIndex(q=>q.id===id);if(i<0)return null;const now=clock();const previous=finish(now,true);const [item]=state.queue.splice(i,1);state.active={...item,startedAt:now};return{item:state.active,previous};},
+ end(){return finish(clock(),false);},
+ summaries(){const m=new Map();for(const r of state.history){if(!r.visitId)continue;let v=m.get(r.visitId);if(!v){v={visitId:r.visitId,patient:r.patient,chair:r.chair,rounds:[],totalMs:0,autoCount:0};m.set(r.visitId,v);}v.rounds.push(r);v.totalMs+=r.chairTimeMs;if(r.autoEnded)v.autoCount++;}return Array.from(m.values());},
+ reset(){state=initial();}};
+}
+function fmt(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function bucket(ms){return ms>=240000?'late':ms>=120000?'mid':'';}
+</script>
+<script>
+const store=createStore(),$=s=>document.querySelector(s),mount=$('#mount');let tab='callbell',view='queue',selectedId=null,completed=null,toastTimer;const openVisits=new Set();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const pad=n=>String(n).padStart(2,'0');const time=(at,wait=false,cls='')=>`<span class="time ${cls} ${wait?bucket(Date.now()-at):''}" data-time="${at}" data-wait="${wait?1:0}">${fmt(Date.now()-at)}</span>`;
+function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000);}
+function selection(){const q=store.get().queue;if(!q.some(x=>x.id===selectedId))selectedId=q[0]?.id??null;return q.find(x=>x.id===selectedId)||null;}
+function rows(){const s=store.get();return [...(s.active?[{...s.active,live:true,at:s.active.startedAt}]:[]),...s.queue.map(q=>({...q,live:false,at:q.calledAt}))];}
+function bellPage(){const s=store.get(),r=rows();return `<div class="stage"><section class="surface"><div class="section-head"><div><small>Chair-side Devices</small><h2>체어별 콜벨 유닛</h2></div><div class="micro">CLICK · CALL<br>WAITING ONLY · WITHDRAW</div></div><div class="bell-grid">${s.chairs.map(c=>{const st=store.status(c.chair),empty=!c.visitId;return `<div class="bell-unit"><button class="bell ${st} ${empty?'empty':''}" data-bell="${c.chair}" ${empty||st==='live'?'disabled':''} aria-label="${pad(c.chair)}번 체어 ${empty?'빈 체어':st==='live'?'진료 진행 중':st==='waiting'?'호출 철회':'호출'}"><span class="bell-face"><span class="bell-dot"></span><span class="bell-mark">DentiBell</span></span><span class="bell-ring"></span></button><div class="bell-label">Chair ${pad(c.chair)}</div><div class="bell-caption ${st==='waiting'?'waiting-text':st==='live'?'live-text':''}">${empty?'IDLE · 빈 체어':st==='waiting'?'WAITING · 재클릭 시 철회':st==='live'?'LIVE · 진료 진행 중':esc(c.patient)}</div></div>`;}).join('')}</div><div class="legend"><span><i class="dot"></i>호출 없음</span><span><i class="dot yellow"></i>호출 등록</span><span><i class="dot green"></i>진료 진행</span></div></section><aside><section class="surface side-box"><div class="side-title">Sync · Queue Mirror <i class="dot green"></i></div>${r.length?r.map(q=>`<div class="mini-q-row ${q.live?'live':''}"><span class="mono">${q.live?'●':'·'}</span><div>Chair ${pad(q.chair)}<div class="name">${esc(q.patient)}</div></div>${time(q.at,!q.live)}</div>`).join(''):'<div class="empty-state">— No calls · 콜벨을 눌러보세요 —</div>'}<div class="sync-foot">가상 의국 모니터 · 워치와 상태 공유</div></section></aside></div>`;}
+function panelPage(){const s=store.get(),r=rows(),v=store.summaries();let n=0;return `<section class="board"><div class="board-head"><div><div class="board-title">DentiBell · Call Queue</div><div class="board-sub">의국 모니터 · Live</div></div><div><div class="clock" id="clock"></div><div class="date" id="date"></div></div><div class="stats"><div><div class="stat-n">${pad(s.queue.length)}</div><div class="stat-label">Waiting</div></div><div><div class="stat-n live">${s.active?'01':'00'}</div><div class="stat-label">In Progress</div></div></div></div><table class="board-table"><thead><tr><th>Status</th><th>Chair</th><th>Patient</th><th>C.C. · 참고</th><th>Time</th></tr></thead><tbody>${r.length?r.map(q=>`<tr class="${q.live?'live-row':''}"><td><span class="badge ${q.live?'live':''}">${q.live?'● LIVE':'Q · '+pad(++n)}</span></td><td class="chair">${pad(q.chair)}</td><td class="patient">${esc(q.patient)}</td><td class="cc">${esc(q.cc)}</td><td>${time(q.at,!q.live)}</td></tr>`).join(''):'<tr><td colspan="5" class="board-empty">— No calls · 콜벨 대기 중 —</td></tr>'}</tbody></table></section><section class="surface visit-summary"><div class="visit-head"><div><h3>환자별 누적 체어타임</h3><small>종료된 회차 합계 · 동일 방문 식별정보 기준</small></div><span class="micro">${v.length} VISITS</span></div>${v.length?v.map(x=>`<details class="visit-item" data-visit="${x.visitId}" ${openVisits.has(x.visitId)?'open':''}><summary><span class="visit-name">Chair ${pad(x.chair)} · ${esc(x.patient)}</span><span>${x.rounds.length}회</span><span class="total">${fmt(x.totalMs)}${x.autoCount?' <span class="estimate">추정 포함</span>':''}</span></summary><div class="rounds">${x.rounds.map((h,i)=>`<div class="round"><span>${i+1}차 · Chair ${pad(h.chair)}</span><span>대기 ${fmt(h.waitMs)}</span><span>체어타임 ${fmt(h.chairTimeMs)}</span><span class="${h.autoEnded?'estimate':''}">${h.autoEnded?'자동 종료(추정)':'정상 종료'}</span></div>`).join('')}</div></details>`).join(''):'<div class="empty-state">진료 종료 후 환자별 누적 기록이 표시됩니다.</div>'}<div class="helper">자동 종료 시 다음 체어로의 이동시간 등이 포함될 수 있습니다. 회차별 처치 내용은 기록하지 않으며, 시연 기록은 새로고침 또는 Reset 시 초기화됩니다.</div></section>`;}
+function nav(dir,label,enabled){return `<button class="nav ${dir}" data-nav="${dir}" ${enabled?'':'disabled'} aria-label="${esc(label)}">${esc(label)}</button>`;}
+function watchPage(){const s=store.get(),q=selection(),a=s.active; if(view==='cc'&&!q)view='queue';if(view==='active'&&!a)view='queue';if(view==='completed'&&!completed)view='queue';let body='',action='',status='';if(view==='queue'){status='● Dr. Han';body=`<div class="watch-title"><span>WAITING</span><span>${pad(s.queue.length)}</span></div><div class="queue-list">${s.queue.length?s.queue.map((x,i)=>`<button class="queue-item ${x.id===selectedId?'selected':''}" data-select="${x.id}" aria-pressed="${x.id===selectedId}"><span class="n">${pad(i+1)}</span><span class="label">Chair ${pad(x.chair)}<span class="patient">${esc(x.patient)}</span></span>${time(x.calledAt,true)}</button>`).join(''):'<div class="watch-center" style="height:100%"><span class="done-icon">✓</span><span class="caption">대기 중인 호출 없음</span></div>'}</div>`;action=q?`<button class="ws-action start" data-action="start">START · Chair ${pad(q.chair)}</button>`:'';}else if(view==='cc'){status='C.C. · 참고';body=`<div class="watch-center"><span class="chair">CHAIR ${pad(q.chair)}</span><span class="patient">${esc(q.patient)}</span><span class="cc">${esc(q.cc)}</span><span class="caption">WAIT · ${time(q.calledAt,true)}</span></div>`;action='<button class="ws-action start" data-action="start">START</button>';}else if(view==='active'){status='● LIVE';body=`<div class="watch-center"><span class="state">IN PROGRESS</span><span class="chair">CHAIR ${pad(a.chair)}</span><span class="patient">${esc(a.patient)}</span><span class="caption">CHAIR TIME</span><span class="big-time">${time(a.startedAt)}</span></div>`;action='<button class="ws-action end" data-action="end">END</button>';}else{status='✓ COMPLETED';body=`<div class="watch-center"><span class="done-icon">✓</span><span class="chair">CHAIR ${pad(completed.chair)}</span><span class="caption">COMPLETED</span><span class="big-time">${fmt(completed.chairTimeMs)}</span><span class="caption">${s.queue[0]?'NEXT · CHAIR '+pad(s.queue[0].chair):'ALL CLEAR'}</span></div>`;action='<button class="ws-action next" data-action="queue">QUEUE</button>';}
+return `<div class="watch-stage"><div class="watch-hint left"><div class="hint-head">SCREEN · 4방향 버튼</div><div class="hint-block"><span class="hint-badge">● NAV BUTTONS</span><h3>화면 상하좌우</h3><p>현재 화면에서 사용 가능한 방향만 활성화됩니다.</p></div><div class="hint-block"><h3>방향별 기능</h3><div class="dir-row"><strong>→</strong>C.C. 참고정보</div><div class="dir-row"><strong>↑</strong>진료 진행 화면</div><div class="dir-row"><strong>←</strong>이전 화면 / 종료</div><div class="dir-row"><strong>↓</strong>대기열 복귀</div></div></div></div><div class="watch-wrap"><div class="strap"></div><div class="watch" id="watch"><button class="crown" id="crown" aria-label="다음 대기 체어 선택" title="클릭 또는 휠로 체어 선택"></button><button class="side-btn" id="side-btn" aria-label="${view==='active'?'진료 종료':view==='completed'?'대기열 복귀':'진료 시작'}" title="Side Button"></button><div class="watch-screen">${nav('up','↑ LIVE',view==='queue'&&!!a)}${nav('right','→ C.C.',view==='queue'&&!!q)}${nav('left',view==='active'?'← END':'← BACK',view==='cc'||view==='active')}${nav('down','↓ QUEUE',view==='active'||view==='completed')}<div class="watch-status"><span style="color:${view==='active'||view==='completed'?'#7ad391':'#aaa'}">${status}</span><span id="watch-clock" class="time"></span></div>${body}${action}</div></div><div class="strap bottom"></div></div><div class="watch-hint right"><div class="hint-head">HARDWARE · 물리 버튼</div><div class="hint-block"><span class="hint-badge">● DIGITAL CROWN</span><h3>목록 탐색</h3><p>크라운 클릭 또는 워치 위 마우스 휠로 대기열 선택. 목록을 직접 클릭해도 됩니다.</p></div><div class="hint-block"><span class="hint-badge">● SIDE BUTTON</span><h3>${view==='active'?'END · 진료 종료':view==='completed'?'QUEUE · 대기열':'START · 진료 시작'}</h3><p>체어 도착 후 START, 진료 종료 후 END. 다른 체어를 START하면 기존 LIVE는 자동 종료되어 추정값으로 기록됩니다.</p></div></div></div><div class="watch-bottom"><div><div class="k">Current View</div><div class="v">${({queue:'대기열 · Queue',cc:'C.C. 참고',active:'진행 중 · LIVE',completed:'진료 종료 · Completed'})[view]}</div></div><div><div class="k">Selected</div><div class="v">${q?'Chair '+pad(q.chair)+' · '+esc(q.patient):'—'}</div></div><div><div class="k">Active</div><div class="v">${a?'Chair '+pad(a.chair)+' · '+esc(a.patient):'—'}</div></div></div>`;}
+const kstClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function tick(){const now=new Date();document.querySelectorAll('[data-time]').forEach(el=>{const ms=now.getTime()-Number(el.dataset.time);el.textContent=fmt(ms);if(el.dataset.wait==='1'){el.classList.remove('mid','late');const b=bucket(ms);if(b)el.classList.add(b);}});const cl=$('#clock'),d=$('#date'),w=$('#watch-clock');if(cl||d||w){const k=Object.fromEntries(kstClock.formatToParts(now).map(p=>[p.type,p.value]));if(cl)cl.textContent=k.hour+':'+k.minute+':'+k.second;if(d)d.textContent=k.year+'.'+k.month+'.'+k.day+' · '+k.weekday.toUpperCase()+' · KST';if(w)w.textContent=k.hour+':'+k.minute;}}
+function render(){document.querySelectorAll('.seg-btn').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});mount.innerHTML=tab==='callbell'?bellPage():tab==='panel'?panelPage():watchPage();if(tab==='watch'){const selected=mount.querySelector('.queue-item.selected');if(selected){const list=selected.parentElement;if(selected.offsetTop<list.scrollTop||selected.offsetTop+selected.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,selected.offsetTop-list.offsetTop-12);}}tick();}
+function start(){const q=selection();if(!q)return;const r=store.start(q.id);if(!r)return;selectedId=null;view='active';completed=null;toast(r.previous?'Chair '+pad(r.previous.chair)+' 자동 종료(추정) · Chair '+pad(q.chair)+' START':'Chair '+pad(q.chair)+' START');render();}
+function end(){const r=store.end();if(!r)return;completed=r;view='completed';toast('Chair '+pad(r.chair)+' END · '+fmt(r.chairTimeMs));render();}
+function cycle(dir=1){if(view!=='queue')return;const s=store.get().queue;if(!s.length)return;selection();const i=s.findIndex(x=>x.id===selectedId);selectedId=s[(i+dir+s.length)%s.length].id;render();}
+function side(){if(view==='active')end();else if(view==='completed'){view='queue';render();}else start();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.tab){tab=b.dataset.tab;render();return;}if(b.id==='reset'){store.reset();view='queue';selectedId=null;completed=null;openVisits.clear();toast('호출 및 누적 기록 초기화');render();return;}if(b.dataset.bell){const r=store.bell(Number(b.dataset.bell));if(r.action==='called')toast('Chair '+pad(r.item.chair)+' · 호출 등록 완료');else if(r.action==='withdrawn')toast('Chair '+pad(r.item.chair)+' · 호출 철회');render();return;}if(b.dataset.select){selectedId=Number(b.dataset.select);render();return;}if(b.id==='crown'){cycle();return;}if(b.id==='side-btn'){side();return;}if(b.dataset.action==='start'){start();return;}if(b.dataset.action==='end'){end();return;}if(b.dataset.action==='queue'){view='queue';render();return;}if(b.dataset.nav){const d=b.dataset.nav;if(d==='up'&&store.get().active)view='active';else if(d==='right'&&selection())view='cc';else if(d==='left'&&view==='active'){end();return;}else if(d==='left'||d==='down')view='queue';render();}});
+document.addEventListener('toggle',e=>{const id=e.target.dataset?.visit;if(id){if(e.target.open)openVisits.add(id);else openVisits.delete(id);}},true);document.addEventListener('wheel',e=>{if(tab==='watch'&&view==='queue'&&e.target.closest('#watch')){e.preventDefault();cycle(e.deltaY>0?1:-1);}},{passive:false});
+render();setInterval(tick,250);
+</script></body></html>
